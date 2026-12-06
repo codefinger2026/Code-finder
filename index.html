@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Finder — Tous les bons plans au même endroit</title>
+<style>
+:root{--wine:#781b38;--wine2:#9b3150;--cream:#fbf6f0;--sand:#eee2d6;--ink:#30252a;--muted:#796d70;--green:#28784e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#fffaf6;border-bottom:1px solid #eadbd2;position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:18px 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;font-size:25px;color:var(--wine);letter-spacing:-1px}.brand span{color:#30252a}
+.pill{border:1px solid #e8d8d0;border-radius:99px;padding:8px 13px;color:var(--muted);background:white}
+.hero{padding:42px 0 25px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-2px;margin:0 0 12px}.hero h1 em{color:var(--wine);font-style:normal}.hero p{color:var(--muted);font-size:17px;margin:0 0 22px}
+.search{display:flex;gap:9px;max-width:720px}.search input{flex:1;min-width:0;border:1px solid #e4d4cb;border-radius:14px;padding:16px 18px;font:inherit;background:white;outline-color:var(--wine)}button{cursor:pointer;font:inherit}.primary{border:0;border-radius:14px;padding:14px 20px;background:var(--wine);color:white;font-weight:700}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 6px}.chip{border:1px solid #e6d6cd;background:white;border-radius:99px;padding:8px 14px;color:#584b4e}.chip.active{background:var(--wine);color:white;border-color:var(--wine)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:30px 0 14px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:15px}
+.card{background:white;border:1px solid #eddfd7;border-radius:18px;padding:17px;box-shadow:0 5px 18px #5430200a;display:flex;flex-direction:column;gap:10px}
+.cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.brandname{font-weight:800;font-size:17px}.badge{font-size:11px;font-weight:750;border-radius:99px;padding:5px 9px;background:#f8e7ed;color:var(--wine)}.badge.sponsored{background:#fff0d6;color:#81510b}.discount{font-size:29px;font-weight:850;color:var(--wine);letter-spacing:-1px}.code{background:#faf5f1;border:1px dashed #d9b8c2;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;letter-spacing:1px}.copy{border:0;background:var(--wine);color:white;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}.meta{font-size:12px;color:var(--muted)}.status{font-size:12px;color:var(--green);font-weight:700}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:5px}.outlink{font-size:13px;color:var(--wine);font-weight:750;text-decoration:none}
+.empty{padding:30px;text-align:center;background:white;border-radius:16px;color:var(--muted);grid-column:1/-1}
+footer{margin-top:50px;background:#f0e5dc;color:var(--muted)}footer .wrap{font-size:12px}
+@media(max-width:600px){.wrap{padding:15px}.search{flex-direction:column}.search button{width:100%}.hero{padding-top:30px}.nav .pill{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">✦ <span>Code</span> Finder</div><div class="pill">Les bons plans, sans chercher partout ♡</div></div></header>
+<main class="wrap">
+<section class="hero">
+<h1>Tous les codes promo.<br><em>Même ceux des influenceurs.</em></h1>
+<p>Recherche une marque et retrouve les réductions repérées sur le web et chez les créateurs.</p>
+<div class="search"><input id="q" type="search" placeholder="Rechercher une marque, un code… (ex. Sephora)"><button class="primary" id="searchBtn">Rechercher</button></div>
+<div class="categories" id="categories"></div>
+</section>
+<div class="section-head"><h2 id="heading">Les offres du moment</h2><span class="muted" id="count"></span></div>
+<section class="grid" id="offers"></section>
+</main>
+<footer><div class="wrap">Code Finder — prototype de démonstration. Certains codes, marques et offres affichés sont fictifs. Les partenariats et liens affiliés devront être signalés clairement. La validité réelle doit être confirmée auprès du marchand.</div></footer>
+<script>
+const data=[
+ {brand:"Sephora",category:"Beauté",discount:"-20 %",code:"BEAUTY20",type:"Influenceur",creator:"@beauty_daily",source:"Instagram",expiry:"31/12/2026",verified:"À vérifier",desc:"Sélection beauté",url:"https://www.sephora.fr/"},
+ {brand:"Bobochic",category:"Maison",discount:"-15 %",code:"DECO15",type:"Code promo",creator:"",source:"Partenaire",expiry:"20/12/2026",verified:"À vérifier",desc:"Sur une sélection de meubles",url:"https://www.bobochicparis.com/"},
+ {brand:"Nike",category:"Sport",discount:"-10 %",code:"MOVE10",type:"Influenceur",creator:"@runwithme",source:"TikTok",expiry:"15/12/2026",verified:"À vérifier",desc:"Offre communiquée par un créateur",url:"https://www.nike.com/fr/"},
+ {brand:"Vetostore",category:"Animalerie",discount:"5 € offerts",code:"BIENVENUE",type:"Code promo",creator:"",source:"Site marchand",expiry:"Non précisée",verified:"À vérifier",desc:"Sous conditions d'achat",url:"https://www.vetostore.com/"},
+ {brand:"Zalando",category:"Mode",discount:"-15 %",code:"STYLE15",type:"Sponsorisé",creator:"",source:"Partenariat marque",expiry:"31/12/2026",verified:"À vérifier",desc:"Offre sponsorisée — conditions sur le site",url:"https://www.zalando.fr/"},
+ {brand:"Maisons du Monde",category:"Maison",discount:"-12 %",code:"HOME12",type:"Influenceur",creator:"@interior_inspo",source:"Instagram",expiry:"22/12/2026",verified:"À vérifier",desc:"Code partagé dans une publication",url:"https://www.maisonsdumonde.com/"}
+];
+const cats=["Tout","Mode","Beauté","Maison","Animalerie","Sport","Voyage","High-tech"];
+let active="Tout";
+const $=s=>document.querySelector(s);
+function render(){
+ const query=$("#q").value.trim().toLowerCase();
+ const found=data.filter(x=>(active==="Tout"||x.category===active)&&(!query||[x.brand,x.code,x.creator,x.category,x.source].join(" ").toLowerCase().includes(query)));
+ $("#heading").textContent=query?`Résultats pour « ${$("#q").value} »`:active==="Tout"?"Les offres du moment":`Offres · ${active}`;
+ $("#count").textContent=`${found.length} offre${found.length>1?"s":""}`;
+ $("#offers").innerHTML=found.length?found.map(x=>`<article class="card">
+ <div class="cardtop"><span class="brandname">${x.brand}</span><span class="badge ${x.type==="Sponsorisé"?"sponsored":""}">${x.type==="Sponsorisé"?"Sponsorisé":x.type}</span></div>
+ <div class="discount">${x.discount}</div><div>${x.desc}</div>
+ <div class="code"><span>${x.code}</span><button class="copy" data-code="${x.code}">Copier</button></div>
+ <div class="meta">${x.creator?`Créateur : ${x.creator} · `:""}Source : ${x.source}</div>
+ <div class="meta">Expire le : ${x.expiry}</div><div class="status">● ${x.verified} — ne constitue pas une garantie</div>
+ <div class="cardfoot"><a class="outlink" href="${x.url}" target="_blank" rel="noopener">Voir le marchand ↗</a><span class="meta">Lien externe</span></div>
+ </article>`).join(""):'<div class="empty">Aucun code trouvé. Essaie une autre marque ou une autre catégorie.</div>';
+ document.querySelectorAll(".copy").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.code);b.textContent="Copié !"}catch(e){b.textContent=b.dataset.code}setTimeout(()=>b.textContent="Copier",1400)});
+}
+$("#categories").innerHTML=cats.map(c=>`<button class="chip ${c==="Tout"?"active":""}" data-cat="${c}">${c}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{active=b.dataset.cat;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active",c===b));render()});
+$("#searchBtn").onclick=render;$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")render()});render();
+</script>
+</body></html>
